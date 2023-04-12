@@ -8,6 +8,8 @@ See the sidebar to the right for current content.
 
 # Meta
 ## Why use Github wiki for documentation?
+
+👍 Pros:
 1. Have full audit/version history
 2. Biases towards making changes/updates without incurring friction from the PR flow.  Documentation is an area that usually is less catastrophic if you mess up and also something developers take less enjoyment out of.  As a result, it makes sense to remove barriers here.
 3. Can easily edit with multiple interfaces (including Github GUI)
@@ -15,14 +17,21 @@ See the sidebar to the right for current content.
 5. Lives within Github where all the rest of the development work is done (no separate tool).
 6. Can easily link to sub-sections of a document
 
+➖ Cons:
+TODO: discuss options to offset these.
+1. Doesn't allow inline commenting
+2. One can't easily get notifications of changes by "watching" the repo.
+
 Other options that were considered:
 * Notion
   - 👍 Nice editing interface for making more polished docs
-  - 👍 Inline capability
+  - 👍 Inline commenting capability
+  - 👍 Notifications
   - ➖ Separate tool outside of github
   - ➖ Version history and revert isn't as clear/precise as with git
 * Markdown files in a "docs" directory
   - 👍 Stay within github
+  - 👍 Notification of changes
   - ➖ Friction of PR flow since we protect the main branch
   - ➖ Github rendering isn't as good since don't get nice/clear table of contents
 * Github issues as docs
