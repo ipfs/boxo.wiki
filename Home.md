@@ -19,14 +19,14 @@ Other options that were considered:
 * Notion
   - 👍 Nice editing interface for making more polished docs
   - 👍 Inline capability
-  - 👎 Separate tool outside of github
-  - 👎 Version history and revert isn't as clear/precise as with git
+  - ➖ Separate tool outside of github
+  - ➖ Version history and revert isn't as clear/precise as with git
 * Markdown files in a "docs" directory
   - 👍 Stay within github
-  - 👎 Friction of PR flow since we protect the main branch
-  - 👎 Github rendering isn't as good since don't get nice/clear table of contents
+  - ➖ Friction of PR flow since we protect the main branch
+  - ➖ Github rendering isn't as good since don't get nice/clear table of contents
 * Github issues as docs
   - 👍 Stay within github
   - ~ Can add comments to the stream
-  - 👎 Can't link to specific sections within text (can only link to a specific comment)
-  - 👎 Clutters issue tracker and inflates the number of "open" issues
+  - ➖ Can't link to specific sections within text (can only link to a specific comment)
+  - ➖ Clutters issue tracker and inflates the number of "open" issues
