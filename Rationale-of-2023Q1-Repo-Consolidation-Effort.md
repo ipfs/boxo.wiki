@@ -1,7 +1,6 @@
 Below provides more information on the history and justification for this project, particularly the repo consolidation aspect that happened in 2023Q1.  Documented discussion on this topic started in 2021Q4 [here](https://github.com/ipfs/kubo/issues/8543).
-# Test
-## Test
-### What were the problems with the <2023 Go IPFS repo set?  Why take action now? What's changed from 2022 and earlier?
+
+# What were the problems with the <2023 Go IPFS repo set?  Why take action now? What's changed from 2022 and earlier?
 **Background:**
 The existing layout with many repos was done to encourage flexibility, extensibility, and experimentation. Functionality of IPFS could be reused in other projects without depending on Kubo as a whole.  Those repos predate most Go tooling though.
 
@@ -29,17 +28,17 @@ We believe that putting IPFS things in one place (as much as possible/practical)
 
 In addotopm. a welcome answer to help with these exasperations is that Go modules now exist, along with [module graph pruning](https://golang.org/ref/mod#graph-pruning). The latter is key to preventing consumers from having an explosion of transient dependencies if they just want to reuse some small piece of code.
 
-### Are there other reaons/goals for doing repo consolidation?
+# Are there other reaons/goals for doing repo consolidation?
 Not really but there are some related angles we also look at this.
 
 A key message and theme from IPFS Thing 2022 onwards is that IPFS is not Kubo and that PL EngRes IPFS Stewards need to foster other implementations.  As a result, the PL EngRes IPFS Stewards, the maintainers of most IPFS org repos, are shifting focus to provide a first-class library experience, to enable users to build their own binaries/implementations instead of piling everything into Kubo.  Unforuntately existing libraries are hit-or-miss, with large amounts of tech debt (poor testing, unsafe APIs, multiple versions/forks, half-completed migrations, "experimental" features sitting unfinished, etc.). We want to refactor these but refactoring is very time consuming given the large number of repos and versions involved.  Building a quality library also requires ;ibrary components being tested together.
 
 We also need to grow the Go IPFS community to include more than just PL EngRes engineers.  Per above, the large number of repos and versions is intimidating to newcomers.  It is difficult to understand the impact of a change across all the repos+versions.  There is no cross-repo testing feedback until you plumb everything up to Kubo.  A repo's owneship and status has also not been consistently clear.
 
-### Why is the Boxo project consolidating repos and using example-driven development despite ecosystem friction?
+# Why is the Boxo project consolidating repos and using example-driven development despite ecosystem friction?
 We believe that the current Go ipfs ecosystem is suboptimal due to issues like incompatible versions, complex APIs, and hard-to-navigate projects. We think a shared monorepo following an example-driven development will create a better ecosystem. Although the transition causes friction, we developed a [migration tool](https://github.com/ipfs/boxo/issues/189) to help with migration.  We believe the tradeoff is worthwhile for long-term ecosystem improvements, but the validation of this approach won't come until [evaluating metrics and user anecdotes 3-6 months after](https://github.com/ipfs/boxo/issues/203).
 
-### What are the risks in repo consolidation?
+# What are the risks in repo consolidation?
 1. Users will be broken by import paths changing.
    - Mitigation: per https://github.com/ipfs/boxo/issues/202, most repos are copied in so users can live with the status quo if they like (albeit on "no maintainer" code).  There is also [tooling to help someone upgrade](https://github.com/ipfs/boxo#migrating-to-boxo).
 
@@ -62,7 +61,7 @@ We believe that the current Go ipfs ecosystem is suboptimal due to issues like i
 7. Modules in Boxo become ossified
     - Mitigation: lean into [responsible but willing deprecation](#what-is-the-deprecation-and-breaking-change-policy) to remove functionality that is providing more drag than gain.
 
-### How much does a repo cost?
+# How much does a repo cost?
 Repo maintenance costs include:
 - Keeping dependencies up-to-date
     - Yes dependabot helps create PR but those PRs still need to be reviewed/merged.  Flaky tests or depending on CI test coverage at the root Kubo layer adds complexist complex.
@@ -81,14 +80,14 @@ Repo maintenance costs include:
     - Commonly used for testing, example code, etc.
     - Often these contain circular module dependencies which complicate propagating breaking changes
 
-### What alternatives were considered and why were they ruled against?
+# What alternatives were considered and why were they ruled against?
 The primary alternatives proposed and considered centered around focus on docs/examples in a repo with a known set of versions that play nice together.
 
 Concern 1: While this would showing users how they can get started, it wouldn't help the maintainers make things easier based on the learning of those examples because they might hit friction from the dependency sprawl.  Maintainers have already seen opportunities to improve as a result of dogfooding the library code in making examples.  We don't want there to be anything code organization wise to stand in the way from making improvements. 
 
 Concern 2: We could release a library called `kubo-maintainers-blessed-package-versions-examples-only-no-code-included` and ask everyone to import that and then rewrite the README on every repo to say "the maintainers of this repo recommend importing `kubo-maintainers-blessed-package-versions-examples-only-no-code-included` to fix your versioning; if you don't do this you're on your own" but this unintuitive, doesn't work if someone accidentally imports a higher version from somewhere else, and is not how anyone else in the Go ecosystem does this which means its unlikely our users will as well (e.g. due to habits, IDE integrations, etc.).
 
-### Given this isn't free for maintainers or those affected, what has been the cost/benefit analysis?
+# Given this isn't free for maintainers or those affected, what has been the cost/benefit analysis?
 This effort boils down to productivity for maitainers and users.  Unfortunately "hard numbers on net developer productivity" is hard to directly measure.  We can estimate proxies that we think impact productivity. Here are some factors that we think are important and our intuitive estimate of the impact of this on them:
 1. Cost for new developers to ramp up on the codebase
     - Long term positive, sort term negative (during migration phase)
@@ -105,7 +104,7 @@ This effort boils down to productivity for maitainers and users.  Unfortunately 
 
 Additional measurement planning will be done as part of [#203](https://github.com/ipfs/boxo/issues/203), particularly to look at metrics of time to merge and release PRs.
 
-### What are some concrete usecases where repo consolidation would have been beneficial?
+# What are some concrete usecases where repo consolidation would have been beneficial?
 Below are anecdotes from the last few months where EngRes IPFS Stewards wished for directly or saw need from others for consolidated repos.  Ideally these anecdotes would have been better catalogued.  We're at least going to add them through 2023H1 as we see or hear about them.
 * [2019-2021 adding context tracing throgh blockstore/datastore](https://github.com/ipfs/kubo/issues/6803) - Boxo wouldn't have been fully helped here as there were changes outside of Boxo modules like ipfs/go-datstore and libp2p, This whole endeavor was a total pain despite having a very tolerant contributor doing much of the work.  The status quo was painful too, so we made the changes, bubbled them up and communicated with people about when the changes would be coming. A lot of the plumbing there was pretty miserable and the number of repos we had to communicate around was painful too.  The complexity involved wass quite high--you need to find an appropriate topological order of the dependency graph, make the changes & test & release repo versions incrementally, etc. And if you make a single mistake, you have to start over. With a smaller number of repos these kinds of changes would be easier to execute and communicate about.
 * ADD DETAILS: Changing the fetcher API - @aschmahmann to fill in.  @BigLep jotted this down during 2023-02-28 conversation.
@@ -117,14 +116,14 @@ Below are anecdotes from the last few months where EngRes IPFS Stewards wished f
 * 202303: https://github.com/ipfs/boxo/pull/242 .  This would have needed to be a complex DAG of 4 PRs and go.mod bubbling for what is a simple API extension.  This is now 1 PR.  Those improvements would take an hour before, this was 5 minutes of a maintainer's time.
 * 2023-03-31: Unsolicited feedback from engineers working on ipfs/gateway-conformance-testing: "❤️ the boxo consolidation. In conformance we went from importing ~8 packages to open a car file containing a unixfs node to 4 packages. The lib is easier to work with, it feels more consistent, and it’s less overwhelming to get started."
 
-### Is this really for developers or just maintaienrs?
+# Is this really for developers or just maintaienrs?
 It is for both.  Maintainers have had consistent feedback from users and PL new-hires that the sheer volume of repos and effort required to plumb changes around is immediately off-putting. Some of the current maintainers were those new hires [who kicked off this effort in 2021](https://github.com/ipfs/kubo/issues/8543), there have been others with the same sentiment, there are users who contribute with the same sentiment, and we believe there's likely a large group of people who would have contributed or built on this ecosystem but don't because the cost is so high. Sure, this may not be for all developers but we see a clear signal from many folks that they don't like working with the existing setup.
 
 It is true that we may not be taking into account the people that were OK with the repro sprawl of <2023 who are not reaching out to remind us that they were happy.  At least as of 202303, we have only heard concern from other engineers outside the PL EngRes team (see [here](https://github.com/ipfs/kubo/issues/8543)).  
 
-### What kind of user outreach was done about this consolidation work?
+# What kind of user outreach was done about this consolidation work?
 The [original issue was created in Kubo back in 202111](https://github.com/ipfs/kubo/issues/8543).  It hasn't been hidden, but it admittedly wasn't broadcasted.  It was talked about in in various 2022 PL EngRes IPFS roadmap documents and EngRes All Hands.  It's understandable that users may have not been able to discern whether this was "just talk" or whether this was actually going to translate into action.  Given this issue had been open for a year plus, it was a miss to not better communicate what would be happening when and use all the communication channels at our disposal (chat, discussion forums, blog post, tracking issues with plans).  At this point, it's water under the bridge because the disruption has already happened.  More formal announcing will happen at IPFS Thing 2023 and followup [announcement blog post](https://github.com/ipfs/boxo/issues/259) (albet it with a "this has happened" tone rather than a "we're seeking input" tone.  We expect we'll still get signal though if the community who was happy with the <2023 repo sprawl hears about this for the first time.) 
 
-### Related Items
+# Related Items
 - The original "Consolidate IPFS Repos" issue: https://github.com/ipfs/kubo/issues/8543
 - Issues that spawned generating this document: https://github.com/ipfs/boxo/issues/190 and https://github.com/ipfs/boxo/issues/196
