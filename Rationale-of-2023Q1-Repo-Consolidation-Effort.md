@@ -1,19 +1,4 @@
-<!-- omit in toc -->
-## Table of Contents
-- [What were the problems with the \<2023 Go IPFS repo set?  Why take action now? What's changed from 2022 and earlier?](#what-were-the-problems-with-the-2023-go-ipfs-repo-set--why-take-action-now-whats-changed-from-2022-and-earlier)
-- [Are there other reaons/goals for doing repo consolidation?](#are-there-other-reaonsgoals-for-doing-repo-consolidation)
-- [Why is the Boxo project consolidating repos and using example-driven development despite ecosystem friction?](#why-is-the-boxo-project-consolidating-repos-and-using-example-driven-development-despite-ecosystem-friction)
-- [What are the risks in repo consolidation?](#what-are-the-risks-in-repo-consolidation)
-- [How much does a repo cost?](#how-much-does-a-repo-cost)
-- [What alternatives were considered and why were they ruled against?](#what-alternatives-were-considered-and-why-were-they-ruled-against)
-- [Given this isn't free for maintainers or those affected, what has been the cost/benefit analysis?](#given-this-isnt-free-for-maintainers-or-those-affected-what-has-been-the-costbenefit-analysis)
-- [What are some concrete usecases where repo consolidation would have been beneficial?](#what-are-some-concrete-usecases-where-repo-consolidation-would-have-been-beneficial)
-- [Is this really for developers or just maintaienrs?](#is-this-really-for-developers-or-just-maintaienrs)
-- [What kind of user outreach was done about this consolidation work?](#what-kind-of-user-outreach-was-done-about-this-consolidation-work)
-
-<!-- omit in toc -->
-## Rationale of Repo Conslidation Effort
-Below provides more information on the history and justification for this project, particularly the repo consolidation aspect.  Documented discussion on this topic started in 2021Q4 [here](https://github.com/ipfs/kubo/issues/8543).
+Below provides more information on the history and justification for this project, particularly the repo consolidation aspect that happened in 2023Q1.  Documented discussion on this topic started in 2021Q4 [here](https://github.com/ipfs/kubo/issues/8543).
 
 ### What were the problems with the <2023 Go IPFS repo set?  Why take action now? What's changed from 2022 and earlier?
 **Background:**
@@ -139,3 +124,6 @@ It is true that we may not be taking into account the people that were OK with t
 ### What kind of user outreach was done about this consolidation work?
 The [original issue was created in Kubo back in 202111](https://github.com/ipfs/kubo/issues/8543).  It hasn't been hidden, but it admittedly wasn't broadcasted.  It was talked about in in various 2022 PL EngRes IPFS roadmap documents and EngRes All Hands.  It's understandable that users may have not been able to discern whether this was "just talk" or whether this was actually going to translate into action.  Given this issue had been open for a year plus, it was a miss to not better communicate what would be happening when and use all the communication channels at our disposal (chat, discussion forums, blog post, tracking issues with plans).  At this point, it's water under the bridge because the disruption has already happened.  More formal announcing will happen at IPFS Thing 2023 and followup [announcement blog post](https://github.com/ipfs/boxo/issues/259) (albet it with a "this has happened" tone rather than a "we're seeking input" tone.  We expect we'll still get signal though if the community who was happy with the <2023 repo sprawl hears about this for the first time.) 
 
+### Related Items
+- The original "Consolidate IPFS Repos" issue: https://github.com/ipfs/kubo/issues/8543
+- Issues that spawned generating this document: https://github.com/ipfs/boxo/issues/190 and https://github.com/ipfs/boxo/issues/196
