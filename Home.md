@@ -42,6 +42,8 @@ Other options that were considered:
   - ➖ Can't link to specific sections within text (can only link to a specific comment)
   - ➖ Clutters issue tracker and inflates the number of "open" issues
 
+Examples of good github wikis: https://github.com/MyHoneyBadger/awesome-github-wiki
+
 ### Why weren't Github wikis used in the past?
 1. changes can't be updated via PR → over time wiki gets out of date to the point it is easier to delete it and write ./docs from scratch
 2. no way to get pinged for a review when someone changes it →  no peer review → quality suffers
