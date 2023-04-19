@@ -18,9 +18,11 @@ See the sidebar to the right for current content.
 6. Can easily link to sub-sections of a document
 
 ➖ Cons:
-TODO: discuss options to offset these.
+TODO: discuss any options to offset these.
 1. Doesn't allow inline commenting
 2. One can't easily get notifications of changes by "watching" the repo.
+3. There is no way to organize pages with sorting or [directories](https://stackoverflow.com/questions/11088285/github-wiki-directories)
+4. While a strength above, it means that an accompanying documentation can't be in the PR for making a change
 
 Other options that were considered:
 * Notion
@@ -39,3 +41,14 @@ Other options that were considered:
   - ~ Can add comments to the stream
   - ➖ Can't link to specific sections within text (can only link to a specific comment)
   - ➖ Clutters issue tracker and inflates the number of "open" issues
+
+### Why weren't Github wikis used in the past?
+1. changes can't be updated via PR → over time wiki gets out of date to the point it is easier to delete it and write ./docs from scratch
+2. no way to get pinged for a review when someone changes it →  no peer review → quality suffers
+
+## What documentation is in scope?
+In scope:
+1. Historial FAQ like "why boxo exists" and "why X and Y are in boxo",
+
+Our of scope:
+1. Docs that guide a user on how to use the code like [./docs/tracing.md](https://github.com/ipfs/boxo/blob/main/docs/tracing.md) into Wiki.
