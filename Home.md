@@ -47,9 +47,13 @@ Other options that were considered:
 
 Examples of good github wikis: https://github.com/MyHoneyBadger/awesome-github-wiki
 
+## Why weren't Github wikis used in the past?
+1. changes can't be updated via PR → over time wiki gets out of date to the point it is easier to delete it and write ./docs from scratch
+2. no way to get pinged for a review when someone changes it →  no peer review → quality suffers
+
 ## What documentation is in scope?
-Anything where it's not catastrophic if the information is potentially off.
-1. FAQs
+In scope:
+1. Historial FAQ like "why boxo exists" and "why X and Y are in boxo",
 
 Out of scope:
-1. API docs
+1. Docs that guide a user on how to use the code like [./docs/tracing.md](https://github.com/ipfs/boxo/blob/main/docs/tracing.md) into Wiki.
