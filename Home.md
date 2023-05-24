@@ -20,10 +20,11 @@ See the sidebar to the right for current content.
 ➖ Cons:
 TODO: discuss any options to offset these.
 1. Doesn't allow inline commenting
-2. One can't easily get notifications of changes by "watching" the repo.
-3. There is no way to organize pages with sorting or [directories](https://stackoverflow.com/questions/11088285/github-wiki-directories)
-4. While a strength above, it means that an accompanying documentation can't be in the PR for making a change
-5. Renaming a page causes all existing links to break.
+2. Doesn't allow a community to propose a change with a PR.
+3. One can't easily get notifications of changes by "watching" the repo.
+4. There is no way to organize pages with sorting or [directories](https://stackoverflow.com/questions/11088285/github-wiki-directories)
+5. While a strength above, it means that an accompanying documentation can't be in the PR for making a change
+6. Renaming a page causes all existing links to break.
 
 Other options that were considered:
 * Notion
@@ -46,13 +47,9 @@ Other options that were considered:
 
 Examples of good github wikis: https://github.com/MyHoneyBadger/awesome-github-wiki
 
-### Why weren't Github wikis used in the past?
-1. changes can't be updated via PR → over time wiki gets out of date to the point it is easier to delete it and write ./docs from scratch
-2. no way to get pinged for a review when someone changes it →  no peer review → quality suffers
-
 ## What documentation is in scope?
-In scope:
-1. Historial FAQ like "why boxo exists" and "why X and Y are in boxo",
+Anything where it's not catastrophic if the information is potentially off.
+1. FAQs
 
 Out of scope:
-1. Docs that guide a user on how to use the code like [./docs/tracing.md](https://github.com/ipfs/boxo/blob/main/docs/tracing.md) into Wiki.
+1. API docs
