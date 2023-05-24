@@ -23,12 +23,14 @@ TODO: discuss any options to offset these.
 2. One can't easily get notifications of changes by "watching" the repo.
 3. There is no way to organize pages with sorting or [directories](https://stackoverflow.com/questions/11088285/github-wiki-directories)
 4. While a strength above, it means that an accompanying documentation can't be in the PR for making a change
+5. Renaming a page causes all existing links to break.
 
 Other options that were considered:
 * Notion
   - 👍 Nice editing interface for making more polished docs
   - 👍 Inline commenting capability
   - 👍 Notifications
+  - 👍 Seamless rename handling
   - ➖ Separate tool outside of github
   - ➖ Version history and revert isn't as clear/precise as with git
 * Markdown files in a "docs" directory
@@ -52,5 +54,5 @@ Examples of good github wikis: https://github.com/MyHoneyBadger/awesome-github-w
 In scope:
 1. Historial FAQ like "why boxo exists" and "why X and Y are in boxo",
 
-Our of scope:
+Out of scope:
 1. Docs that guide a user on how to use the code like [./docs/tracing.md](https://github.com/ipfs/boxo/blob/main/docs/tracing.md) into Wiki.
