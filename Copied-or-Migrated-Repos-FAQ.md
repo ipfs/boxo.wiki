@@ -15,6 +15,9 @@ A mechanism for this is being tracked here: https://github.com/ipfs/boxo/issues/
 # I don't like the "deprecated" warnings in "not maintained" repos that have been moved to boxo.  What can be done about this?
 The intent of the "deprecated" warnings was to be clear to consumers about the status of the repo: that it isn't maintained and that there is a repo where similar code is being maintained.  If another maintainer comes along, then they can [claim ownership](#how-does-one-claim-ownership-of-a-not-maintained-repo) and the state of the repo can be adjusted.  This satisfies the requirement about being clear to users about who owns a repo and its status. 
 
+# Why were most of the existing open issues and PRs not moved over to Boxo?
+Many of the existing issues and PRs have been open for years.  If they hadn't been completed by this point, it seems unlikely that they would be now without fresh signal that the issue is still truly important and blocking someone.  In an effort to avoid noise and crippling in the Boxo repo from the weight of issues of the past, we elected to let motivated parties open a new issue in Boxo if something was truly important.  
+
 # How does one claim ownership of a "not maintained" repo?
 A new maintainer can 
 1. create a PR that includes:
