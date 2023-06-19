@@ -31,5 +31,8 @@ Assuming the new maintainer is known/trusted, @ipfs/kubo-maintainers will merge.
 # Will the "not maintained" ipfs/* repos be left around to rot?
 PL EngRes @ipfs/kubo-maintainers don't want to leave a wasteland of unmaintained repos.  We'll come back through and archive repos that haven't had a maintainer step up in sometime 2023Q3.  See https://github.com/ipfs/boxo/issues/201.
 
+# Was the git history maintained for repos that were copied in?
+Yes.  We didn't just copy in the files but preserved the git history.  This work was tracked in https://github.com/ipfs/boxo/issues/202 and https://github.com/guseggert/repo-migration-tools was used.
+
 # Related Items
 * Issues that spawned generating this document: https://github.com/ipfs/boxo/issues/190 and https://github.com/ipfs/boxo/issues/196
