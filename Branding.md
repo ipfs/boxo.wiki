@@ -15,7 +15,7 @@ See https://github.com/ipfs/boxo/issues/215 for more of the history.
 
 # Logo
 
-[Boxo SVG.zip](https://github.com/ipfs/boxo/files/11918742/Boxo.SVG.zip)
+- https://github.com/ipfs/boxo/blob/main/docs/logo/
 
 # Fair Use
 One is welcome to use the Boxo logos/name in their own projects, put it on their readmes, etc. without the consent of the project maintainers.  
